@@ -87,8 +87,6 @@ h1 em { color: var(--pink); }
   font: 13px Arial;
 }
 
-/* VIDEO CARDS */
-
 .grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -119,8 +117,6 @@ h1 em { color: var(--pink); }
   display: block;
   background: #08060a;
 }
-
-/* PLAYER CONTROLS */
 
 .controls {
   position: absolute;
@@ -243,30 +239,23 @@ footer {
 
   <div class="grid">
 
-    <!-- EDIT ONE -->
-
     <article class="card">
       <div class="player">
-        <video id="edit1" playsinline preload="metadata">
+        <video id="edit1" playsinline preload="metadata"
+          controlsList="nodownload noremoteplayback"
+          disablePictureInPicture
+          disableRemotePlayback>
           <source src="videos/edit-1.mp4" type="video/mp4">
         </video>
 
         <div class="controls">
           <button class="ctrl" onclick="togglePlay('edit1')" id="play1">▶</button>
-
           <span class="time" id="current1">0:00</span>
-
-          <input class="progress" type="range"
-            id="progress1" min="0" max="100" value="0">
-
+          <input class="progress" type="range" id="progress1" min="0" max="100" value="0">
           <span class="time" id="duration1">0:00</span>
-
-          <input class="volume" type="range"
-            min="0" max="1" step="0.05" value="1"
+          <input class="volume" type="range" min="0" max="1" step="0.05" value="1"
             oninput="setVolume('edit1',this.value)">
-
-          <button class="ctrl"
-            onclick="toggleFullscreen('edit1')">⛶</button>
+          <button class="ctrl" onclick="toggleFullscreen('edit1')">⛶</button>
         </div>
       </div>
 
@@ -274,30 +263,23 @@ footer {
       <p class="desc">A visual edit.</p>
     </article>
 
-    <!-- EDIT TWO -->
-
     <article class="card">
       <div class="player">
-        <video id="edit2" playsinline preload="metadata">
+        <video id="edit2" playsinline preload="metadata"
+          controlsList="nodownload noremoteplayback"
+          disablePictureInPicture
+          disableRemotePlayback>
           <source src="videos/edit-2.mp4" type="video/mp4">
         </video>
 
         <div class="controls">
           <button class="ctrl" onclick="togglePlay('edit2')" id="play2">▶</button>
-
           <span class="time" id="current2">0:00</span>
-
-          <input class="progress" type="range"
-            id="progress2" min="0" max="100" value="0">
-
+          <input class="progress" type="range" id="progress2" min="0" max="100" value="0">
           <span class="time" id="duration2">0:00</span>
-
-          <input class="volume" type="range"
-            min="0" max="1" step="0.05" value="1"
+          <input class="volume" type="range" min="0" max="1" step="0.05" value="1"
             oninput="setVolume('edit2',this.value)">
-
-          <button class="ctrl"
-            onclick="toggleFullscreen('edit2')">⛶</button>
+          <button class="ctrl" onclick="toggleFullscreen('edit2')">⛶</button>
         </div>
       </div>
 
@@ -310,7 +292,6 @@ footer {
 
 <section class="note">
   <div style="color:#f1a9c7;font-size:25px">✦</div>
-
   <h2>That's the collection.</h2>
 
   <p>
@@ -333,6 +314,11 @@ const videos = [
   document.getElementById("edit2")
 ];
 
+// Block context menu on video players
+document.querySelectorAll(".player video").forEach(video => {
+  video.addEventListener("contextmenu", e => e.preventDefault());
+});
+
 function formatTime(seconds) {
   if (!Number.isFinite(seconds)) return "0:00";
   const min = Math.floor(seconds / 60);
@@ -347,6 +333,7 @@ function togglePlay(id) {
     videos.forEach(v => {
       if (v !== video) v.pause();
     });
+
     video.play().catch(() => {
       alert("Video could not play. Please check the MP4 filename.");
     });
